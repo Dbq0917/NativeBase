@@ -103,6 +103,7 @@ import FAB from './fab';
 import { SliderTrack, Slider, SliderThumb, SliderFilledTrack } from './slider';
 import InputLeftAddon from './inputleftaddon';
 import InputRightAddon from './inputrightaddon';
+import { SwipeableRow, SwipeableAction } from './swipeable';
 export default {
   FlatList,
   KeyboardAvoidingView,
@@ -206,6 +207,8 @@ export default {
   Square,
   Stack,
   Stat,
+  SwipeableRow,
+  SwipeableAction,
   Switch,
   Tabs,
   Tag,

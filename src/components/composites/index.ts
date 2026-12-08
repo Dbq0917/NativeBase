@@ -152,3 +152,5 @@ export type {
 export { Fab } from './Fab';
 export type { IFabProps } from './Fab';
 export { Typeahead, useTypeahead } from './Typeahead';
+
+export * from './Swipeable';

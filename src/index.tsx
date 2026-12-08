@@ -179,6 +179,7 @@ import {
 } from './components/primitives';
 
 export * from './components/basic';
+export * from './components/composites/Swipeable';
 export * from './components/primitives/Icon/Icons';
 export * from './theme';
 export { extractInObject, stylingProps } from './theme/tools';
