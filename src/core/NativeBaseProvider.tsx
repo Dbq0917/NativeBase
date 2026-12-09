@@ -16,12 +16,10 @@ import {
   NativeBaseConfigProvider,
 } from './NativeBaseContext';
 import { useToast } from '../components/composites/Toast';
-import { Platform, useWindowDimensions } from 'react-native';
-import {
-  getClosestBreakpoint,
-  platformSpecificSpaceUnits,
-} from '../theme/tools/utils';
+import { Platform } from 'react-native';
+import { platformSpecificSpaceUnits } from '../theme/tools/utils';
 import { ResponsiveQueryProvider } from '../utils/useResponsiveQuery';
+import { useBreakpointIndex } from '../hooks/useBreakpointDimensions';
 
 // For SSR to work, we need to pass initial insets as 0 values on web.
 
@@ -66,12 +64,7 @@ const NativeBaseProvider = (props: NativeBaseProviderProps) => {
     return theme;
   }, [config.enableRem, theme]);
 
-  const windowWidth = useWindowDimensions()?.width;
-
-  const currentBreakpoint = React.useMemo(
-    () => getClosestBreakpoint(newTheme.breakpoints, windowWidth),
-    [windowWidth, newTheme.breakpoints]
-  );
+  const currentBreakpoint = useBreakpointIndex(newTheme.breakpoints);
 
   return (
     <NativeBaseConfigProvider
